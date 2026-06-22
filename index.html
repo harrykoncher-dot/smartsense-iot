@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartSense - IoT Analytics Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#060816;
+    --card:#101828;
+    --border:rgba(255,255,255,.08);
+    --primary:#00d9ff;
+    --text:#ffffff;
+    --muted:#9aa4b2;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* Background */
+
+.grid-bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+
+    background:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+
+    background-size:50px 50px;
+}
+
+.glow{
+    position:fixed;
+    width:900px;
+    height:900px;
+    background:var(--primary);
+    border-radius:50%;
+    filter:blur(250px);
+    opacity:.08;
+    right:-300px;
+    top:-300px;
+    z-index:-1;
+}
+
+/* Navbar */
+
+nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
+    max-width:1200px;
+
+    padding:18px 30px;
+
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--border);
+    border-radius:18px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    opacity:.8;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:60px;
+    padding:120px 10%;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+
+    background:rgba(0,217,255,.12);
+    border:1px solid rgba(0,217,255,.3);
+
+    color:var(--primary);
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:5rem;
+    line-height:1;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.8;
+    font-size:1.1rem;
+    max-width:550px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:35px;
+}
+
+.btn{
+    padding:15px 28px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.primary{
+    background:var(--primary);
+    color:black;
+}
+
+.secondary{
+    background:transparent;
+    color:white;
+    border:1px solid var(--border);
+}
+
+/* Dashboard */
+
+.dashboard{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:25px;
+}
+
+.dashboard-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.live{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#00ff73;
+    animation:pulse 1.5s infinite;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.metric{
+    background:var(--card);
+    padding:20px;
+    border-radius:18px;
+    position:relative;
+    overflow:hidden;
+}
+
+.metric::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        135deg,
+        rgba(0,217,255,.18),
+        transparent
+    );
+    opacity:0;
+    transition:.4s;
+}
+
+.metric:hover::before{
+    opacity:1;
+}
+
+.metric h4{
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+.metric p{
+    font-size:1.8rem;
+    margin-top:10px;
+    color:var(--primary);
+}
+
+.chart{
+    margin-top:20px;
+    background:var(--card);
+    border-radius:18px;
+    padding:15px;
+}
+
+.chart svg{
+    width:100%;
+}
+
+/* Sections */
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.8rem;
+    margin-bottom:60px;
+}
+
+/* Stats */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h2{
+    color:var(--primary);
+    font-size:3rem;
+}
+
+.stat p{
+    color:var(--muted);
+}
+
+/* Features */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-8px);
+    border-color:var(--primary);
+}
+
+.feature h3{
+    margin-bottom:15px;
+}
+
+/* Architecture */
+
+.flow{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.node{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px 28px;
+}
+
+.arrow{
+    color:var(--primary);
+    font-size:1.5rem;
+}
+
+/* Reveal */
+
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:none;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:60px 20px;
+    border-top:1px solid var(--border);
+}
+
+footer p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.5);
+    }
+}
+
+@media(max-width:1000px){
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero p{
+        margin:auto;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:3.5rem;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow"></div>
+
+<nav>
+    <div class="logo">Smart<span>Sense</span></div>
+
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#stats">Stats</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+<div>
+    <div class="badge">● LIVE IoT Platform</div>
+
+    <h1>
+        Monitor Your World With
+        <span>IoT Analytics</span>
+    </h1>
+
+    <p>
+        Collect, process and visualize real-time sensor data
+        from anywhere in the world using cloud-connected
+        devices and intelligent dashboards.
+    </p>
+
+    <div class="buttons">
+        <button class="btn primary">Launch Demo</button>
+        <button class="btn secondary">Documentation</button>
+    </div>
+</div>
+
+<div class="dashboard">
+
+<div class="dashboard-top">
+    <h3>System Dashboard</h3>
+
+    <div class="live">
+        <div class="dot"></div>
+        LIVE
+    </div>
+</div>
+
+<div class="cards">
+    <div class="metric">
+        <h4>Temperature</h4>
+        <p id="temp">24°C</p>
+    </div>
+
+    <div class="metric">
+        <h4>Humidity</h4>
+        <p id="humidity">58%</p>
+    </div>
+
+    <div class="metric">
+        <h4>Devices</h4>
+        <p>247</p>
+    </div>
+
+    <div class="metric">
+        <h4>Latency</h4>
+        <p>47ms</p>
+    </div>
+</div>
+
+<div class="chart">
+<svg viewBox="0 0 300 100">
+<polyline
+fill="none"
+stroke="#00d9ff"
+stroke-width="3"
+points="0,80 40,70 80,65 120,55 160,40 200,45 240,25 300,15"/>
+</svg>
+</div>
+
+</div>
+
+</section>
+
+<section id="stats" class="reveal">
+<h2 class="section-title">Platform Metrics</h2>
+
+<div class="stats">
+<div class="stat">
+<h2>1.2M+</h2>
+<p>Sensor Readings</p>
+</div>
+
+<div class="stat">
+<h2>99.98%</h2>
+<p>Uptime</p>
+</div>
+
+<div class="stat">
+<h2>247</h2>
+<p>Connected Devices</p>
+</div>
+
+<div class="stat">
+<h2>47ms</h2>
+<p>Response Time</p>
+</div>
+</div>
+</section>
+
+<section id="features" class="reveal">
+<h2 class="section-title">Features</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>📡 Real-Time Monitoring</h3>
+<p>Track sensor values instantly.</p>
+</div>
+
+<div class="feature">
+<h3>☁ Cloud Connectivity</h3>
+<p>Manage devices from anywhere.</p>
+</div>
+
+<div class="feature">
+<h3>📈 Analytics</h3>
+<p>Historical insights and trends.</p>
+</div>
+
+<div class="feature">
+<h3>🔔 Alerts</h3>
+<p>Threshold-based notifications.</p>
+</div>
+
+</div>
+</section>
+
+<section id="architecture" class="reveal">
+<h2 class="section-title">System Architecture</h2>
+
+<div class="flow">
+<div class="node">📡 ESP32</div>
+<div class="arrow">→</div>
+<div class="node">☁ MQTT</div>
+<div class="arrow">→</div>
+<div class="node">⚙ API</div>
+<div class="arrow">→</div>
+<div class="node">🗄 PostgreSQL</div>
+<div class="arrow">→</div>
+<div class="node">📊 Dashboard</div>
+</div>
+</section>
+
+<footer>
+<h2>SmartSense</h2>
+<p>Enterprise-grade IoT monitoring platform.</p>
+</footer>
+
+<script>
+function updateMetrics(){
+    document.getElementById('temp').innerText =
+        (22 + Math.random()*5).toFixed(1) + "°C";
+
+    document.getElementById('humidity').innerText =
+        Math.floor(50 + Math.random()*15) + "%";
+}
+
+setInterval(updateMetrics,2000);
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('active');
+        }
+    });
+});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
